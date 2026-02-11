@@ -13,7 +13,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.entity.Carro;
@@ -61,7 +60,7 @@ public class CarroController {
 
 		try {
 			
-			String mensagem = this.carroService.delete(id);
+			String mensagem = this.carroService.deleteById(id);
 			return new ResponseEntity<>(mensagem, HttpStatus.OK);
 			
 		} catch (Exception e) {
@@ -98,45 +97,4 @@ public class CarroController {
 
 	}
 	
-	@GetMapping("/findByNome")
-	public ResponseEntity<List<Carro>> findByNome(@RequestParam String nome){
-
-		try {
-			
-			List<Carro> lista = this.carroService.findByNome(nome);
-			return new ResponseEntity<>(lista, HttpStatus.OK);
-			
-		} catch (Exception e) {
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-		} 
-
-	}
-	
-	@GetMapping("/findByMarca")
-	public ResponseEntity<List<Carro>> findByMarca(@RequestParam Long idMarca){
-
-		try {
-			
-			List<Carro> lista = this.carroService.findByMarca(idMarca);
-			return new ResponseEntity<>(lista, HttpStatus.OK);
-			
-		} catch (Exception e) {
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-		} 
-
-	}
-	
-	@GetMapping("/findAcimaAno")
-	public ResponseEntity<List<Carro>> findAcimaAno(@RequestParam int ano){
-
-		try {
-			
-			List<Carro> lista = this.carroService.findAcimaAno(ano);
-			return new ResponseEntity<>(lista, HttpStatus.OK);
-			
-		} catch (Exception e) {
-			return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
-		} 
-
-	}
 }

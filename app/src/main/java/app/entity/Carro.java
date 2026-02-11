@@ -12,28 +12,25 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
+@Getter
+@Setter
 public class Carro {
-
-	public List<Proprietario> getProprietarios() {
-		return proprietarios;
-	}
-
-	public void setProprietarios(List<Proprietario> proprietarios) {
-		this.proprietarios = proprietarios;
-	}
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Long id;
 	
-	@NotNull(message = "Nome não pode ser nulo")
+	@NotBlank(message = "Nome é nulo")
 	private String nome;
 	
 	@NotNull(message = "Ano não pode ser nulo")
@@ -44,42 +41,8 @@ public class Carro {
 	private Marca marca;
 	
 	@ManyToMany(cascade = CascadeType.ALL)
-	@JoinTable(name = "carro_proprietario")
-	private List<Proprietario> proprietarios;
+	@JoinTable(name = "carro_acessorio")
+	private List<Acessorio> acessorios;
 
-	public long getId() {
-		return id;
-	}
-
-	public void setId(Long id) {
-		this.id = id;
-	}
-
-	public String getNome() {
-		return nome;
-	}
-
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-
-	public int getAno() {
-		return ano;
-	}
-
-	public void setAno(int ano) {
-		this.ano = ano;
-	}
-
-	public Marca getMarca() {
-		return marca;
-	}
-
-	public void setMarca(Marca marca) {
-		this.marca = marca;
-	}
-	
-	
-	
 	
 }
