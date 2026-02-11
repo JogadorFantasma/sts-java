@@ -33,16 +33,13 @@ public class Carro {
 	@NotBlank(message = "Nome é nulo")
 	private String nome;
 	
-	@NotNull(message = "Ano não pode ser nulo")
-	private int ano;
-	
-	@ManyToOne(cascade = CascadeType.ALL)
+	@ManyToOne
 	@JsonIgnoreProperties("carros")
 	private Marca marca;
 	
-	@ManyToMany(cascade = CascadeType.ALL)
+	@ManyToMany
 	@JoinTable(name = "carro_acessorio")
-	private List<Acessorio> acessorios;
+	private List<Acessorio> acessorio;
 
 	
 }
